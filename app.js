@@ -1,4 +1,4 @@
-/* Rujukan pantas SK@S: semua isi datang daripada data.js (window.SKAS). */
+/* Rujukan Pantas SK@S: semua isi datang daripada data.js (window.SKAS). */
 {
 const D=window.SKAS,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -80,17 +80,18 @@ function tanda(s,q){
 
 /* ---------- paparan ---------- */
 const app=$('#app');let jenis='Semua',sel4='4.1.1',gTapis='semua',soalanBuka=null,tindakanBuka=null,semuaHasil=false;
-const NAV=[['utama','Utama','rumah'],['tugas','Tugas saya','tugas'],['aspek','Aspek','grid'],['pdpc','PdPc','papan'],['r-urutan','Rujukan','buku']];
+const NAV=[['utama','Utama','rumah'],['tugas','Tugas Saya','tugas'],['aspek','Aspek','grid'],['pdpc','PdPc','papan'],['r-urutan','Rujukan','buku']];
 $('#nav').innerHTML=NAV.map(n=>`<button data-go="${n[0]}">${ic(n[2])}<span>${n[1]}</span></button>`).join('');
-$('#contoh').innerHTML=['RPH','Evidens','Gambar aktiviti','Pencerapan kedua','PBD','Kelab'].map(x=>`<button data-q="${x}">${x}</button>`).join('');
+$('#contoh').innerHTML=['RPH','Evidens','Gambar Aktiviti','Pencerapan Kedua','PBD','Kelab'].map(x=>`<button data-q="${x}">${x}</button>`).join('');
 $('#hak').textContent=D.hak;
 
 function vUtama(){
  const r=peran(),my=new Set([...r.a]);
  const tick=A.reduce((n,a)=>n+kemajuan(a).siap,0),jt=A.reduce((n,a)=>n+a.t.length,0);
- return `<h2>Peta ${A.length} aspek</h2><p class="lead">Tekan satu aspek untuk melihat tindakan, syarat skor dan senarai semak.</p>
- <div class="kunci"><label class="suis"><input type="checkbox" id="tapis" ${S.tapis?'checked':''}>Serlahkan aspek saya: ${esc(r.n)}</label><span>${tick} daripada ${jt} tindakan telah ditanda. Jalur di bawah setiap petak ialah kemajuan anda.</span></div>
- <div class="peta">${G.map(g=>`<div class="baris" data-g="${g.id}"><button data-go="aspek" data-gt="${g.id}">${ic(g.i)}<span><b>${g.n}</b><span>${esc(g.x)}</span></span></button><div class="jub">${A.filter(a=>a.g===g.id).map(a=>{const k=kemajuan(a);return `<button data-go="a-${a.id}" class="${S.tapis&&!my.has(a.id)?'pudar':''}" aria-label="${a.id} ${esc(a.n)}, ${k.siap} daripada ${k.jum} ditanda"><b>${a.id}</b>${esc(a.n)}<i style="width:${k.siap/k.jum*100}%"></i></button>`}).join('')}</div></div>`).join('')}</div>`;
+ return `<div class="atas"><div><h2>Peta ${A.length} Aspek</h2><p class="lead">Tekan satu aspek untuk melihat tindakan, syarat skor dan senarai semak.</p>
+ <label class="suis"><input type="checkbox" id="tapis" ${S.tapis?'checked':''}><span>Serlahkan aspek saya: ${esc(r.n)}</span></label></div>
+ <div class="maju">${donat(tick,jt,'tindakan ditanda',7.5)}<p><b>${tick} daripada ${jt} tindakan telah ditanda.</b> Jalur di bawah setiap petak ialah kemajuan anda.</p></div></div>
+ <div class="peta">${G.map(g=>`<div class="baris" data-g="${g.id}"><button data-go="aspek" data-gt="${g.id}">${ic(g.i)}<span><b>${esc(g.x)}</b><span>${g.n}, ${A.filter(a=>a.g===g.id).length} aspek</span></span></button><div class="jub">${A.filter(a=>a.g===g.id).map(a=>{const k=kemajuan(a);return `<button data-go="a-${a.id}" class="${S.tapis&&!my.has(a.id)?'pudar':''}" aria-label="${a.id} ${esc(a.n)}, ${k.siap} daripada ${k.jum} ditanda"><b>${a.id}</b><span>${esc(a.n)}</span><i style="width:${k.siap/k.jum*100}%"></i></button>`}).join('')}</div></div>`).join('')}</div>`;
 }
 function vCari(q){
  const h=cari(q),J=['Semua','Aspek','Tindakan','SOP','Soalan','Urutan','Singkatan'],c=x=>x==='Semua'?h.length:h.filter(d=>d.j===x).length;
@@ -98,24 +99,24 @@ function vCari(q){
  let L=h.filter(d=>jenis==='Semua'||d.j===jenis),pot=L;
  if(jenis==='Semua'&&!semuaHasil){const n={};pot=L.filter(d=>(n[d.j]=(n[d.j]||0)+1)<=4)}
  const ut={Aspek:0,Soalan:1,SOP:2,Tindakan:3,Urutan:4,Singkatan:5};if(jenis==='Semua')pot=[...pot].sort((a,b)=>ut[a.j]-ut[b.j]);
- return `<h2>${h.length?h.length+' hasil bagi':'Tiada hasil bagi'} "${esc(q)}"</h2>${h.length?`<div class="jenis" role="group" aria-label="Tapis hasil">${J.filter(x=>c(x)).map(x=>`<button class="cip" data-j="${x}" aria-pressed="${x===jenis}">${x} ${c(x)}</button>`).join('')}</div>
+ return `<h2>${h.length?h.length+' Hasil bagi':'Tiada Hasil bagi'} "${esc(q)}"</h2>${h.length?`<div class="jenis" role="group" aria-label="Tapis hasil">${J.filter(x=>c(x)).map(x=>`<button class="cip" data-j="${x}" aria-pressed="${x===jenis}">${x} ${c(x)}</button>`).join('')}</div>
  <div class="hasil">${pot.map(d=>`<button class="has" ${d.g?`data-g="${d.g}"`:''} data-go="${d.go}" ${d.h?`data-h="${d.h}"`:''} ${d.pr?`data-pr="${d.pr}"`:''} ${d.fi!=null?`data-fi="${d.fi}"`:''}><span class="kod">${d.kod||d.j}</span><span><b>${tanda(d.t,q)}</b><p>${tanda(d.b,q)}</p></span>${src(...d.r)}</button>`).join('')}</div>${pot.length<L.length?`<div class="antara"><button class="btn b" id="lagi">Tunjuk semua ${L.length} hasil</button></div>`:''}`:`<p class="lead">Cuba perkataan yang lebih pendek, nombor aspek seperti 2.3.1, atau pilih aspek daripada peta.</p><div class="antara"><button class="btn" data-go="utama">Lihat peta aspek</button></div>`}`;
 }
 const baris=a=>{const k=kemajuan(a);return `<button class="asp" data-g="${a.g}" data-go="a-${a.id}"><span class="kod">${a.id}</span><span><b>${esc(a.n)}</b><small>${esc(a.std)}</small></span><span class="kj">${k.siap}/${k.jum}<span class="sr"> tindakan ditanda</span></span></button>`};
-const donat=(n,j)=>{const p=j?n/j*100:0;return `<svg class="don" viewBox="0 0 42 42" role="img" aria-label="${n} daripada ${j} langkah selesai"><circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--accf)" stroke-width="5" stroke-dasharray="${p} ${100-p}" transform="rotate(-90 21 21)"/><text x="21" y="25" text-anchor="middle">${n}/${j}</text></svg>`};
+const donat=(n,j,apa='langkah selesai',fs=11)=>{const p=j?n/j*100:0;return `<svg class="don" viewBox="0 0 42 42" role="img" aria-label="${n} daripada ${j} ${apa}"><circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--m)" stroke-width="5" stroke-dasharray="${p} ${100-p}" transform="rotate(-90 21 21)"/><text x="21" y="${21+fs*.36}" font-size="${fs}" text-anchor="middle">${n}/${j}</text></svg>`};
 function vTugas(){
  const r=peran(),d=S.sop[r.id]||{},n=r.sop.filter((_,i)=>d[i]).length;
- return `<h2>Tugas saya</h2><p class="lead">Pilih peranan. Senarai ini berdasarkan cadangan agihan dalam Panduan. Ikut lantikan sebenar di sekolah.</p>
+ return `<h2>Tugas Saya</h2><p class="lead">Pilih peranan. Senarai ini berdasarkan cadangan agihan dalam Panduan. Ikut lantikan sebenar di sekolah.</p>
  <div class="per" role="group" aria-label="Peranan">${D.peranan.map(x=>`<button data-pr="${x.id}" aria-pressed="${x.id===r.id}">${ic(x.i)}<span>${esc(x.n)}</span></button>`).join('')}</div>
  <div class="dua"><section><div class="kep">${donat(n,r.sop.length)}<div><h3>Langkah untuk ${esc(r.n)}</h3><p class="lead">${esc(r.x)}</p></div></div>
  <ol class="lang">${r.sop.map((s,i)=>`<li><label class="tk"><input type="checkbox" id="sop-${r.id}-${i}" data-sop="${i}" ${d[i]?'checked':''}><span><span class="tt">${esc(s[0])}</span><br>${src(s[1])}</span></label></li>`).join('')}</ol>
  <div class="antara"><button class="btn b" id="resop">${ic('kosong')}Kosongkan tanda langkah</button></div></section>
- <section style="margin-top:0">${r.a.length?`<h3>Aspek berkaitan (${r.a.length})</h3><div class="sen">${r.a.map(i=>baris(byId[i])).join('')}</div>`:`<h3>Tiada aspek khusus</h3><p class="lead">Peranan ini menyelaras semua standard. Lihat semua aspek pada menu Aspek.</p>`}
- ${r.b.length?`<h3 style="margin-top:26px">Aspek lain yang mungkin melibatkan anda</h3><p class="lead">${esc(r.bx)}</p><div class="sen">${r.b.map(i=>baris(byId[i])).join('')}</div>`:''}<p class="kunci">${r.id==='pgb'?src('P7'):r.id==='guru'?src('P6','P8'):src('P7','P8')}</p></section></div>`;
+ <section style="margin-top:0">${r.a.length?`<h3>Aspek Berkaitan (${r.a.length})</h3><div class="sen">${r.a.map(i=>baris(byId[i])).join('')}</div>`:`<h3>Tiada Aspek Khusus</h3><p class="lead">Peranan ini menyelaras semua standard. Lihat semua aspek pada menu Aspek.</p>`}
+ ${r.b.length?`<h3 style="margin-top:26px">Aspek Lain yang Mungkin Melibatkan Anda</h3><p class="lead">${esc(r.bx)}</p><div class="sen">${r.b.map(i=>baris(byId[i])).join('')}</div>`:''}<p class="kunci">${r.id==='pgb'?src('P7'):r.id==='guru'?src('P6','P8'):src('P7','P8')}</p></section></div>`;
 }
 function vAspek(){
- return `<h2>Semua aspek</h2><div class="jenis" role="group" aria-label="Tapis standard"><button class="cip" data-gt="semua" aria-pressed="${gTapis==='semua'}">Semua ${A.length}</button>${G.map(g=>`<button class="cip" data-g="${g.id}" data-gt="${g.id}" aria-pressed="${gTapis===g.id}">${g.n.replace('Standard ','')} ${esc(g.x.replace('Pengurusan ','').replace(/ \(PdPc\)/,'').replace('Pembelajaran dan Pemudahcaraan','PdPc'))}</button>`).join('')}</div>
- ${G.filter(g=>gTapis==='semua'||gTapis===g.id).map(g=>{const L=A.filter(a=>a.g===g.id);return `<section data-g="${g.id}" style="margin-top:26px"><h3>${g.n}: ${esc(g.x)} (${L.length} aspek)</h3><div class="sen">${L.map(baris).join('')}</div></section>`}).join('')}`;
+ return `<h2>Semua Aspek</h2><div class="jenis" role="group" aria-label="Tapis standard"><button class="cip" data-gt="semua" aria-pressed="${gTapis==='semua'}">Semua ${A.length}</button>${G.map(g=>`<button class="cip" data-g="${g.id}" data-gt="${g.id}" aria-pressed="${gTapis===g.id}">${g.n.replace('Standard ','')} ${esc(g.x.replace('Pengurusan ','').replace(/ \(PdPc\)/,'').replace('Pembelajaran dan Pemudahcaraan','PdPc'))}</button>`).join('')}</div>
+ ${G.filter(g=>gTapis==='semua'||gTapis===g.id).map(g=>{const L=A.filter(a=>a.g===g.id);return `<section data-g="${g.id}" style="margin-top:26px"><h3 class="jud">${ic(g.i)}<span>${g.n}: ${esc(g.x)} (${L.length} Aspek)</span></h3><div class="sen dwi">${L.map(baris).join('')}</div></section>`}).join('')}`;
 }
 function panel(a,t){
  const s=st(a,t),v=skor(a,t),id=(a.id+t.h).replace(/\./g,'-'),R=D.skor[t.r],part=t.r>=6;
@@ -124,43 +125,43 @@ function panel(a,t){
  return `<article class="tin" data-g="${a.g}" id="t-${id}"><header><h3><span>${t.h})</span> ${esc(t.x)}</h3>${kotak(v)}</header>
  <div class="kri">${part?`<div class="tk" style="cursor:default;display:block"><span class="rn">(i)</span> Pelibatan murid<div class="tg" role="group" aria-label="Peratus pelibatan murid">${BAND[t.r].map((b,i)=>`<button data-b="${i}" data-a="${a.id}" data-t="${t.h}" aria-pressed="${s.b===i}">${b}</button>`).join('')}</div></div>${t.k.slice(1).map((x,i)=>kr(x,i+1)).join('')}`:t.k.map(kr).join('')+`<label class="tk"><input type="checkbox" id="z-${id}" data-a="${a.id}" data-t="${t.h}" data-z="1" ${s.z?'checked':''}><span class="tt">Tiada satu pun dipenuhi</span></label>`}</div>
  <p class="amar" ${v==='x'?'':'hidden'}>Instrumen tidak menyatakan skor bagi gabungan ini. Bincangkan dengan ${a.g==='4'?'pencerap':'JKSKPM'}.</p>
- <details class="syr" ${innerWidth>700?'open':''}><summary>Syarat skor 4 hingga 0${ic('kanan')}</summary><ul class="tan">${[empat,...R].map((x,i)=>`<li data-s="${4-i}" class="${v===4-i?'kini':''}"><b>${4-i}</b><span>${esc(x.replace(/^i\. (.*) ii\. (.*)$/,'(i) $1; (ii) $2'))}</span></li>`).join('')}</ul></details></article>`;
+ <details class="syr" ${innerWidth>700?'open':''}><summary>Syarat Skor 4 hingga 0${ic('kanan')}</summary><ul class="tan">${[empat,...R].map((x,i)=>`<li data-s="${4-i}" class="${v===4-i?'kini':''}"><b>${4-i}</b><span>${esc(x.replace(/^i\. (.*) ii\. (.*)$/,'(i) $1; (ii) $2'))}</span></li>`).join('')}</ul></details></article>`;
 }
 const kotak=v=>`<div class="sk ${v!=null?'ada':''}" aria-live="polite"><b>${v==null?'–':v==='x'?'?':v}</b>${v==null?'belum':v==='x'?'semak':'skor'}</div>`;
 function vDetail(id){
  const a=byId[id],g=G.find(x=>x.id===a.g),i=A.indexOf(a),e=D.evidens[a.g],k=kemajuan(a);
- return `<button class="btn b" data-go="aspek">${ic('kiri')}Semua aspek</button>
+ return `<button class="btn b" data-go="aspek">${ic('kiri')}Semua Aspek</button>
  <div class="kepala" data-g="${a.g}"><div class="n">${g.n}: ${esc(g.x)}</div><h2>${a.id} ${esc(a.std)}</h2><p>${esc(a.cara)}</p></div>
  <div class="lay"><div data-g="${a.g}"><h3>${esc(a.intro)}</h3><p class="lead">Tanda perkara yang telah dipenuhi. Skor dikira mengikut syarat dalam Instrumen dan hanya untuk semakan sendiri.</p>${a.t.map(t=>panel(a,t)).join('')}
  <div class="antara">${i?`<button class="btn b" data-go="a-${A[i-1].id}">${ic('kiri')}${A[i-1].id}</button>`:''}${i<A.length-1?`<button class="btn" data-go="a-${A[i+1].id}">${A[i+1].id} ${esc(A[i+1].n)}${ic('kanan')}</button>`:''}<button class="btn b" data-kosong="${a.id}">${ic('kosong')}Kosongkan aspek ini</button></div></div>
- <aside class="sisi" data-g="${a.g}"><div><h3>${a.g==='4'?'Pelaksana (PPS)':'Cadangan pelaksana (PPS)'}</h3><p>${esc(a.pps)}.</p>${src('P'+a.ppsP)}</div>
- <div><h3>Kriteria kritikal</h3><p>${esc(a.kr)}</p></div>${a.nota?`<div><h3>Nota</h3><p>${esc(a.nota)}</p></div>`:''}
- ${e?`<div><h3>Contoh kategori evidens ${g.n}</h3><ul>${e[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin:8px 0">Pilih yang berkaitan dengan aspek ini. Tulis nama dokumen sebenar, bukan pautan.</p>${src('P'+e[0],e[0]===49?'':'P49')}</div>`:''}
- <div><h3>Sumber aspek</h3>${src('I'+julat(a.ms))}</div></aside></div>`;
+ <aside class="sisi" data-g="${a.g}"><div><h3>${a.g==='4'?'Pelaksana (PPS)':'Cadangan Pelaksana (PPS)'}</h3><p>${esc(a.pps)}.</p>${src('P'+a.ppsP)}</div>
+ <div><h3>Kriteria Kritikal</h3><p>${esc(a.kr)}</p></div>${a.nota?`<div><h3>Nota</h3><p>${esc(a.nota)}</p></div>`:''}
+ ${e?`<div><h3>Contoh Kategori Evidens ${g.n}</h3><ul>${e[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin:8px 0">Pilih yang berkaitan dengan aspek ini. Tulis nama dokumen sebenar, bukan pautan.</p>${src('P'+e[0],e[0]===49?'':'P49')}</div>`:''}
+ <div><h3>Sumber Aspek</h3>${src('I'+julat(a.ms))}</div></aside></div>`;
 }
 function ringkas4(){let m=0,s=0,j=0,x=0;G4.forEach(a=>a.t.forEach(t=>{j++;const v=skor(a,t);if(v==='x')x++;else if(v!=null){s++;m+=v}}));return{m,s,j,x,maks:j*4}}
 const carta4=()=>G4.map(a=>{const k=kemajuan(a);return `<button data-s4="${a.id}" aria-pressed="${a.id===sel4}"><b>${a.id}</b><span>${esc(a.n)}</span><span class="bar"><i style="width:${k.mata/k.maks*100}%"></i></span><span>${k.mata}/${k.maks} mata</span></button>`}).join('');
 const jum4=()=>{const r=ringkas4();return `<div class="jum">${r.m}<small> / ${r.maks} mata</small></div><p class="lead">${r.s} daripada ${r.j} tindakan sudah ada skor.${r.x?` ${r.x} perlu dibincangkan.`:''} Jumlah ini hasil tambah mudah, bukan skor rasmi.</p>`};
 function vPdpc(){
  const a=byId[sel4],i=G4.indexOf(a);
- return `<div data-g="4"><h2>Semak sendiri sebelum dicerap</h2><p class="lead">Cuba skor bagi 8 aspek Standard 4. Latihan ini untuk diri sendiri sahaja. Pencerapan kendiri rasmi tetap dibuat dalam instrumen dan sistem sekolah.</p>
+ return `<div data-g="4"><h2>Semak Sendiri Sebelum Dicerap</h2><p class="lead">Cuba skor bagi 8 aspek Standard 4. Latihan ini untuk diri sendiri sahaja. Pencerapan kendiri rasmi tetap dibuat dalam instrumen dan sistem sekolah.</p>
  <div class="dua" style="margin-top:16px"><div class="g8" id="g8">${carta4()}</div><div><div id="j4">${jum4()}</div>
  <div class="antara" style="margin-top:12px"><button class="btn b" id="salin4">${ic('salin')}Salin ringkasan</button><button class="btn b" id="kosong4">${ic('kosong')}Kosongkan semua</button></div>
- <h3 style="margin-top:20px">Taraf pencerapan PdP</h3><table><tbody>${D.tarafPdP.map(x=>`<tr><td>${x[0]}</td><td><b>${x[1]}</b></td></tr>`).join('')}</tbody></table><p class="lead" style="font-size:15px">Taraf ini dalam peratus. Fail rujukan tidak menyatakan cara menukar mata kepada peratus, jadi peratus tidak dikira di sini. ${src('P47')}</p></div></div>
+ <h3 style="margin-top:20px">Taraf Pencerapan PdP</h3><table><tbody>${D.tarafPdP.map(x=>`<tr><td>${x[0]}</td><td><b>${x[1]}</b></td></tr>`).join('')}</tbody></table><p class="lead" style="font-size:15px">Taraf ini dalam peratus. Fail rujukan tidak menyatakan cara menukar mata kepada peratus, jadi peratus tidak dikira di sini. ${src('P47')}</p></div></div>
  <section id="p4"><h2>${a.id} ${esc(a.std)}</h2><p class="lead">${esc(a.cara)} ${src('I'+julat(a.ms))}</p>${a.t.map(t=>panel(a,t)).join('')}<div class="antara">${i<G4.length-1?`<button class="btn" data-s4="${G4[i+1].id}" data-turun="1">Seterusnya: ${G4[i+1].id} ${esc(G4[i+1].n)}${ic('kanan')}</button>`:`<button class="btn" id="atas4">Lihat ringkasan skor</button>`}</div></section></div>`;
 }
-const SUB=[['r-urutan','Urutan kerja'],['r-soalan','Soalan lazim'],['r-skor','Skor dan taraf'],['r-singkatan','Singkatan'],['r-sumber','Sumber']];
+const SUB=[['r-urutan','Urutan Kerja'],['r-soalan','Soalan Lazim'],['r-skor','Skor dan Taraf'],['r-singkatan','Singkatan'],['r-sumber','Sumber']];
 function vRuj(v){
  const isi={
- 'r-urutan'(){return `<h2>Urutan kerja SK@S</h2><p class="lead">Tiga komponen diisi mengikut urutan masing-masing, kemudian diikuti Rumusan dan Perakuan. ${src('P13')}</p>
+ 'r-urutan'(){return `<h2>Urutan Kerja SK@S</h2><p class="lead">Tiga komponen diisi mengikut urutan masing-masing, kemudian diikuti Rumusan dan Perakuan. ${src('P13')}</p>
   <div class="ali">${D.aliran.map(k=>`<section data-g="${k[1]}"><h3>${esc(k[0])}</h3><ol>${k[2].map(l=>`<li><span>${esc(l[0])}</span><b>${esc(l[1])}</b>${src(...l.slice(2))}</li>`).join('')}</ol></section>`).join('')}</div>
   <div class="strip">${ic('info')}<div>Tempoh pengisian mengikut ketetapan Jemaah Nazir. Rujuk takwim semasa dalam dashboard sub-modul SKPM Kualiti@Sekolah. ${src('P4')}</div></div>`},
- 'r-soalan'(){const K=[...new Set(D.soalan.map(f=>f[0]))];return `<h2>Soalan lazim</h2>${K.map(k=>`<section style="margin-top:24px"><h3 style="margin-bottom:8px">${k}</h3>${D.soalan.map((f,i)=>f[0]!==k?'':`<details id="s-${i}" ${soalanBuka===i?'open':''}><summary>${esc(f[1])}${ic('kanan')}</summary><div>${esc(f[2])}<br>${src(...f.slice(3))}</div></details>`).join('')}</section>`).join('')}`},
+ 'r-soalan'(){const K=[...new Set(D.soalan.map(f=>f[0]))];return `<h2>Soalan Lazim</h2>${K.map(k=>`<section style="margin-top:24px"><h3 style="margin-bottom:8px">${k}</h3>${D.soalan.map((f,i)=>f[0]!==k?'':`<details id="s-${i}" ${soalanBuka===i?'open':''}><summary>${esc(f[1])}${ic('kanan')}</summary><div>${esc(f[2])}<br>${src(...f.slice(3))}</div></details>`).join('')}</section>`).join('')}`},
  'r-skor'(){const c=(L,g,x,mx)=>L.map(k=>`<div class="cb" data-g="${g}"><span>${k[0]} ${esc(k[1])}</span><span class="bar"><i style="width:${k[2]/mx*100}%"></i></span><b>${k[2]}${x}</b></div>`).join('');
-  return `<h2>Skor dan taraf</h2><div class="dua"><section><h3>Wajaran Standard 5</h3><p class="lead">Kemenjadian Murid, Pencapaian Guru dan Sekolah. ${src('P62')}</p>${c(D.wajaran5,'3.1','%',50)}</section><section style="margin-top:0"><h3>Skor Kekuatan Kami</h3><p class="lead">Jumlah 100. Skor ini tidak menentukan taraf sekolah. ${src('P43')}</p>${c(D.kekuatan,'3.2','',20)}</section></div>
-  <section><h3>Taraf sekolah</h3><p class="lead">Setiap taraf turut mempunyai syarat tentang cara sekolah diurus. Rujuk Jadual 22 untuk deskripsi penuh.</p><table class="stack"><thead><tr><th>Taraf</th><th>Syarat pencapaian</th><th>Sumber</th></tr></thead><tbody>${D.tarafSekolah.map(x=>`<tr><td><b>${x[0]}</b></td><td>${esc(x[1])}</td><td>${src('P'+x[2])}</td></tr>`).join('')}</tbody></table></section>`},
+  return `<h2>Skor dan Taraf</h2><div class="dua"><section><h3>Wajaran Standard 5</h3><p class="lead">Kemenjadian Murid, Pencapaian Guru dan Sekolah. ${src('P62')}</p>${c(D.wajaran5,'3.1','%',50)}</section><section style="margin-top:0"><h3>Skor Kekuatan Kami</h3><p class="lead">Jumlah 100. Skor ini tidak menentukan taraf sekolah. ${src('P43')}</p>${c(D.kekuatan,'3.2','',20)}</section></div>
+  <section><h3>Taraf Sekolah</h3><p class="lead">Setiap taraf turut mempunyai syarat tentang cara sekolah diurus. Rujuk Jadual 22 untuk deskripsi penuh.</p><table class="stack"><thead><tr><th>Taraf</th><th>Syarat Pencapaian</th><th>Sumber</th></tr></thead><tbody>${D.tarafSekolah.map(x=>`<tr><td><b>${x[0]}</b></td><td>${esc(x[1])}</td><td>${src('P'+x[2])}</td></tr>`).join('')}</tbody></table></section>`},
  'r-singkatan'(){return `<h2>Singkatan</h2><div class="sin">${D.singkatan.map(s=>`<div><b>${esc(s[0])}</b><br>${esc(s[1])}<br>${src(...s.slice(2))}</div>`).join('')}</div>`},
- 'r-sumber'(){return `<h2>Sumber rujukan</h2><p class="lead">Nombor muka surat pada setiap isi merujuk kepada dokumen ini. Laman ini disusun oleh sekolah dan bukan laman rasmi KPM.</p><table class="stack"><thead><tr><th>Dokumen</th><th>Kandungan</th></tr></thead><tbody>${Object.values(D.sumber).map(s=>`<tr><td><b>${esc(s.n)}</b></td><td>${esc(s.k)}.</td></tr>`).join('')}</tbody></table>`}};
+ 'r-sumber'(){return `<h2>Sumber Rujukan</h2><p class="lead">Nombor muka surat pada setiap isi merujuk kepada dokumen ini. Laman ini disusun oleh sekolah dan bukan laman rasmi KPM.</p><table class="stack"><thead><tr><th>Dokumen</th><th>Kandungan</th></tr></thead><tbody>${Object.values(D.sumber).map(s=>`<tr><td><b>${esc(s.n)}</b></td><td>${esc(s.k)}.</td></tr>`).join('')}</tbody></table>`}};
  return `<div class="jenis" role="group" aria-label="Bahagian rujukan" style="margin:0 0 22px">${SUB.map(s=>`<button class="cip" data-go="${s[0]}" aria-pressed="${s[0]===v}">${s[1]}</button>`).join('')}</div>${(isi[v]||isi['r-urutan'])()}`;
 }
 
