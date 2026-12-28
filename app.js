@@ -83,7 +83,9 @@ const app=$('#app');let jenis='Semua',sel4='4.1.1',gTapis='semua',soalanBuka=nul
 const NAV=[['utama','Utama','rumah'],['tugas','Tugas Saya','tugas'],['aspek','Aspek','grid'],['pdpc','PdPc','papan'],['r-urutan','Rujukan','buku']];
 $('#nav').innerHTML=NAV.map(n=>`<button data-go="${n[0]}">${ic(n[2])}<span>${n[1]}</span></button>`).join('');
 $('#contoh').innerHTML=['RPH','Evidens','Gambar Aktiviti','Pencerapan Kedua','PBD','Kelab'].map(x=>`<button data-q="${x}">${x}</button>`).join('');
-$('#hak').textContent=D.hak;
+/* tahun hak cipta ikut tarikh semasa di Malaysia */
+const tahun=()=>{try{return new Intl.DateTimeFormat('en-GB',{year:'numeric',timeZone:'Asia/Kuala_Lumpur'}).format(new Date())}catch(e){return String(new Date().getFullYear())}};
+$('#hak').textContent=D.hak.replace('©','© '+tahun());
 
 function vUtama(){
  const r=peran(),my=new Set([...r.a]);
