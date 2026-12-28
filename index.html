@@ -155,7 +155,7 @@ details:not(.syr)>div{padding:0 18px 16px;max-width:78ch}details .srcs{margin-to
 .sin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.sin div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px}.sin b{color:var(--act);font-size:16px;font-weight:600}.sin .srcs{margin-top:6px}
 section+section,.dua+section{margin-top:40px}
 .cip,.contoh button{white-space:nowrap}
-footer{background:var(--sky);color:var(--mut);font-size:14px}footer .w{padding-block:24px 28px;display:grid;gap:6px}footer b{color:var(--ink);font-weight:600}footer span{max-width:110ch}
+footer{background:var(--sky);color:var(--mut);font-size:14px}footer .w{padding-block:24px 28px;display:grid;gap:6px;justify-items:center;text-align:center;text-wrap:balance}footer b{color:var(--ink);font-weight:600}footer span{max-width:90ch}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;z-index:9;max-width:92vw}
 @media(min-width:901px){
 body.dalam .top .w{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:28px;align-items:center;padding-block:14px}
@@ -168,7 +168,7 @@ body.dalam .contoh{display:none}
 @media(max-width:700px){
 nav.tab{position:fixed;top:auto;bottom:0;left:0;right:0;border:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
 nav.tab .w{padding:4px;gap:2px}nav.tab button{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:13px;padding:0;height:56px}nav.tab svg{font-size:16px}
-footer{padding-bottom:72px}html{scroll-padding-top:12px}main{padding-block:24px 34px}
+footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}html{scroll-padding-top:12px}main{padding-block:24px 34px}
 .top .w{padding-block:14px 22px}.top h1{margin-top:16px}body.dalam .top .w{padding-block:12px 16px}
 .atas{grid-template-columns:minmax(0,1fr)}.maju{max-width:none}
 .peta{gap:14px}.baris{padding:12px 10px 10px;border-radius:18px}
