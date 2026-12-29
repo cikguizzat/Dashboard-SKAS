@@ -176,7 +176,7 @@ function lukis(){
  const n=c?'':kini==='aspek'||/^a-/.test(kini)?'aspek':/^r-/.test(kini)?'r-urutan':kini;
  $$('#nav button').forEach(b=>b.dataset.go===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
 }
-const keAtas=()=>{const y=$('main').getBoundingClientRect().top+scrollY-(innerWidth>700?60:0);if(scrollY>y||kini!=='utama')scrollTo(0,Math.max(0,y))};
+const keAtas=()=>{const y=$('main').getBoundingClientRect().top+scrollY-(innerWidth>700?60:$('nav.tab').offsetHeight);if(scrollY>y||kini!=='utama')scrollTo(0,Math.max(0,y))};
 function pergi(v){
  q.value='';kini=v;const h='#'+v.replace(/\./g,'-');
  if(location.hash!==h){dariKita=true;location.hash=h}
